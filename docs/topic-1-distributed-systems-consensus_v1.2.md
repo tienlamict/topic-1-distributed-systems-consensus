@@ -623,5 +623,3 @@ Sau khi đã có 2 nguồn lõi, các tài liệu supplementary ưu tiên thấp
 **Điểm mạnh nổi bật:** Hai cơ chế consensus khác nhau (Raft và Redis epoch-based) giờ có thể được trình bày song song với đầy đủ detail để so sánh — đây là một chương thú vị cho đóng góp learning.
 
 ---
-
-*Tài liệu này được tổng hợp trung thực từ nội dung có trong project knowledge (tổng hợp 24/04/2026; rà soát & hiệu đính 09/08/2026). Mọi claim đều có source tag ở dạng [file_name] hoặc [file_name, §section]; các suy luận (không phải trích dẫn trực tiếp) được đánh dấu rõ.*
