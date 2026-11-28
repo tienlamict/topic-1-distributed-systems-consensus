@@ -288,6 +288,8 @@ Common header chứa: [03_2_Redis_cluster_specification.md]
 **Cơ chế:** [03_1_raft.pdf, §5.2]
 
 1. Leader gửi periodic heartbeat (empty AppendEntries) tới mọi follower để duy trì authority.
+- Trong Raft, Leader sử dụng RPC có tên là AppendEntries để gửi dữ liệu đến Follower.
+- RPC này có hai mục đích chính: Replicate log entries: Đồng bộ các bản ghi dữ liệu từ Leader xuống Follower và Heartbeat: Thông báo cho Follower rằng Leader vẫn hoạt động.
 2. Follower start `election timeout` timer mỗi khi nhận valid RPC từ leader/candidate.
 3. Nếu timer expire mà không nhận communication → follower assume leader chết → start election.
 
