@@ -121,6 +121,11 @@ Trong normal operation có **đúng 1 leader** và tất cả còn lại là fol
 - Không phải mọi server đều eligible làm leader — Raft thêm restriction: candidate log phải "at least as up-to-date" so với majority. Up-to-date được định nghĩa: so sánh index và term của log entry cuối cùng; term lớn hơn thắng, cùng term thì log dài hơn thắng.
 - Leader không commit entry từ term trước bằng cách đếm replica — chỉ commit entry từ term hiện tại. Entry cũ được commit gián tiếp qua Log Matching Property.
 
+Ba điểm dễ nhầm trong bài thi:
+1. Heartbeat thực chất là một RPC AppendEntries với entries rỗng, không phải một RPC riêng biệt trong Raft cơ bản.
+2. Follower không biết chắc Leader đã chết khi Election Timeout expire. Nó chỉ nghi ngờ Leader không còn hoạt động và khởi động election.
+3. Election Timeout của các Follower được random để giảm nguy cơ Split Vote.
+
 ### 2.3. Redis Cluster — Epoch System (analog với Raft term)
 
 Redis Cluster dùng concept tương tự Raft "term" nhưng gọi là **epoch**. Epoch dùng để đánh version tăng dần cho events; khi nhiều node cung cấp thông tin conflict, node khác có thể biết state nào mới nhất. [03_2_Redis_cluster_specification.md]
